@@ -11,7 +11,7 @@
 //                   the winners are allowed to run.
 //   FILLER sleeve — the remaining slots. Tiny 0.012 SOL buys into CALM
 //                   coins only (small price move over the last 10 slots, tape
-//                   not net selling), exited quickly on time / +25% / -15%.
+//                   not net selling), exited quickly on time / +15% / -15%.
 //                   Its job is breadth: at least 24 distinct coins with a
 //                   round trip of >= 0.01 SOL, so the guardrail is met even
 //                   if the core sleeve finds nothing.
@@ -53,7 +53,7 @@ const CORE_MAX_STAKE_LAMPORTS = (SOL * 15n) / 100n; // 0.15 SOL
 /** A core candidate's curve must already hold this much real SOL. */
 const CORE_MIN_REAL_LAMPORTS = (SOL * 12n) / 10n; // 1.2 SOL
 /** Buys among the last 4 trades needed for a core entry. */
-const CORE_MIN_RECENT_BUYS = 2;
+const CORE_MIN_RECENT_BUYS = 3;
 /** Pyramid only while the last 6 trades are net buying. */
 const CORE_PYRAMID_MIN_TRADES = 6;
 
@@ -62,21 +62,21 @@ const FILLER_STAKE_LAMPORTS = (SOL * 12n) / 1000n; // 0.012 SOL
 /** Stop buying filler once this many distinct coins are held/bought. */
 const FILLER_TARGET_COINS = 24;
 /** A filler coin's |price move| over the last 10 slots must stay under this. */
-const FILLER_MAX_MOVE_BPS = 300; // 3%
+const FILLER_MAX_MOVE_BPS = 200; // 2%
 /** Relaxed bound once the window is old and breadth is still short. */
 const FILLER_RELAXED_MOVE_BPS = 1000; // 10%
 /** Slot offset (from the first batch seen) after which the relaxed bound applies. */
 const FILLER_RELAX_SLOT_OFFSET = 15_000;
 
 /** Filler exits after this many slots held, whatever the price did. */
-const FILLER_MAX_HOLD_SLOTS = 100;
+const FILLER_MAX_HOLD_SLOTS = 60;
 /** Filler take-profit. */
-const FILLER_TAKE_PROFIT_BPS = 2500; // +25%
+const FILLER_TAKE_PROFIT_BPS = 1500; // +15%
 /** Hard stop, both sleeves. */
 const STOP_LOSS_BPS = 1500; // -15%
-/** Core trailing stop: arms at +30%, sells after giving back 20% from the peak. */
-const TRAIL_ARM_BPS = 3000; // +30%
-const TRAIL_GIVEBACK_BPS = 2000; // 20%
+/** Core trailing stop: arms at +20%, sells after giving back 15% from the peak. */
+const TRAIL_ARM_BPS = 2000; // +20%
+const TRAIL_GIVEBACK_BPS = 1500; // 15%
 
 /** No re-entry into a mint this soon after an exit. */
 const COOLDOWN_SLOTS = 300;

@@ -10,8 +10,8 @@ A paper-trading bot for the [Six-Hour Pump.fun Paper Trading Sprint](https://mak
 
 Two sleeves, both driven purely by the batch stream (slot numbers, reserves, fills — no clock, no environment, no randomness, so the two grading runs produce byte-identical action logs):
 
-- **Core (max 3 slots):** buys coins whose recent tape is buy-heavy (≥2 buys of the last 4 trades) and whose curve already holds ≥1.2 SOL of real reserves. First buy 0.05 SOL, pyramids +0.04 SOL while the last 6 trades stay net buying, up to 0.15 SOL per coin. Holds to the end of the window unless a hard stop (−15%) or a trailing stop (armed at +30%, sells after a 20% giveback from the peak) fires. No take-profit — winners run.
-- **Filler (remaining slots):** tiny 0.012 SOL buys into CALM coins only (|price move| < 3% over the last 10 slots, tape not net selling), exited on 100 slots held, +25%, or −15%, whichever comes first. Its job is breadth: ≥24 distinct coins with a round trip of ≥0.01 SOL, so the 20-coin guardrail is met even if the core sleeve finds nothing. If breadth is still short late in the window, the calm bound relaxes to 10%.
+- **Core (max 3 slots):** buys coins whose recent tape is buy-heavy (≥3 buys of the last 4 trades) and whose curve already holds ≥1.2 SOL of real reserves. First buy 0.05 SOL, pyramids +0.04 SOL while the last 6 trades stay net buying, up to 0.15 SOL per coin. Holds to the end of the window unless a hard stop (−15%) or a trailing stop (armed at +20%, sells after a 15% giveback from the peak) fires. No take-profit — winners run.
+- **Filler (remaining slots):** tiny 0.012 SOL buys into CALM coins only (|price move| < 2% over the last 10 slots, tape not net selling), exited on 60 slots held, +15%, or −15%, whichever comes first. Its job is breadth: ≥24 distinct coins with a round trip of ≥0.01 SOL, so the 20-coin guardrail is met even if the core sleeve finds nothing. If breadth is still short late in the window, the calm bound relaxes to 10%.
 
 One entry per mint, 300-slot cooldown after an exit, at most 2 rejected buys per mint before giving up on it.
 
